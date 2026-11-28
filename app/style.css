@@ -1,0 +1,160 @@
+/* DealBeacon — dense Black Friday deal finder. Dark shelves, amber prices. */
+:root {
+  --ink: #f2ede4;
+  --ink-dim: #b8b0a1;
+  --muted: #8f8778;
+  --bg: #141210;
+  --panel: #1e1b17;
+  --panel-2: #26221c;
+  --line: #37312a;
+  --amber: #f5b301;
+  --amber-ink: #1a1405;
+  --green: #3ecf6e;
+  --green-bg: #122b1a;
+  --blue: #6db3ff;
+  --blue-bg: #12233a;
+  --red: #ff8a7a;
+  --red-bg: #331713;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+a { color: var(--amber); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px 40px; }
+header.top {
+  padding: 18px 0 10px;
+  border-bottom: 3px solid var(--amber);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+}
+.brand { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin: 0; }
+.brand b { color: var(--amber); }
+.tagline { color: var(--ink-dim); font-size: 14px; margin: 0; }
+.stats {
+  margin: 12px 0;
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--ink-dim);
+}
+.stats strong { color: var(--ink); }
+#toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 6px;
+  align-items: center;
+}
+#toolbar input[type="search"], #toolbar select {
+  background: var(--panel-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font: inherit;
+}
+#q { flex: 1 1 260px; min-width: 200px; }
+#toolbar select { max-width: 190px; }
+#result-count { color: var(--muted); font-size: 13px; margin-left: auto; white-space: nowrap; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cat { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.badge {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+  padding: 3px 7px; border-radius: 20px; white-space: nowrap;
+}
+.badge.v-low { background: var(--green); color: #06130a; }
+.badge.v-strong { background: var(--amber); color: var(--amber-ink); }
+.badge.v-routine { background: var(--panel-2); color: var(--ink-dim); border: 1px solid var(--line); }
+.card-name { font-size: 15px; line-height: 1.3; margin: 0; }
+.card-name a { color: var(--ink); text-decoration: none; }
+.card-name a:hover { color: var(--amber); text-decoration: underline; }
+.card-store { color: var(--ink-dim); font-size: 13px; }
+.compared { color: var(--blue); }
+.card-prices { display: flex; align-items: baseline; gap: 8px; margin-top: 2px; }
+.sale { font-size: 22px; font-weight: 800; color: var(--amber); }
+.was { color: var(--muted); text-decoration: line-through; font-size: 14px; }
+.pct {
+  background: var(--red-bg); color: var(--red);
+  font-weight: 800; font-size: 13px; padding: 2px 6px; border-radius: 6px;
+}
+.card-save { color: var(--green); font-size: 13px; font-weight: 700; }
+.card-check { color: var(--muted); font-size: 12px; }
+.card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; }
+.btn {
+  display: inline-block;
+  background: var(--amber); color: var(--amber-ink);
+  font-weight: 800; font-size: 13px; text-decoration: none;
+  padding: 8px 12px; border-radius: 8px;
+}
+.btn:hover { filter: brightness(1.1); }
+.linkkind { font-size: 11px; color: var(--muted); }
+.linkkind.direct { color: var(--green); font-weight: 700; }
+.linkkind.store { color: var(--blue); font-weight: 700; }
+.empty { padding: 48px 16px; text-align: center; color: var(--ink-dim); }
+.detail { margin-top: 14px; }
+.back { margin: 0 0 10px; }
+.detail-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 18px;
+}
+.detail-head h2 { margin: 6px 0 4px; font-size: 26px; line-height: 1.25; }
+.detail-store { color: var(--ink-dim); margin: 0; }
+.detail-price { text-align: right; }
+.sale.big { font-size: 40px; }
+.was.big { font-size: 15px; display: block; }
+.pct.big { font-size: 15px; display: inline-block; margin-top: 6px; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.panel {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px 18px; margin-top: 12px;
+}
+.panel h3 { margin: 0 0 8px; font-size: 17px; }
+.panel p { margin: 8px 0; }
+.muted { color: var(--muted); font-size: 13px; }
+table.compare { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.compare th, table.compare td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+table.compare th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+table.compare td.num { font-weight: 800; color: var(--amber); }
+tr.best-row { background: var(--green-bg); }
+.detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.big-btn { font-size: 15px; padding: 12px 18px; }
+footer.method {
+  margin-top: 28px; padding-top: 16px;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 13px;
+}
+footer.method h2 { color: var(--ink-dim); font-size: 14px; margin: 0 0 6px; }
+footer.method p { margin: 6px 0; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0; }
+@media (max-width: 700px) {
+  .brand { font-size: 24px; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .detail-price { text-align: left; }
+  .sale.big { font-size: 32px; }
+  #result-count { margin-left: 0; }
+  table.compare { font-size: 13px; }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealBeacon — Black Friday deals checked 28 Nov 2026</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 class="brand">Deal<b>Beacon</b></h1>
+    <p class="tagline">Real Black Friday prices, checked today — not last week's sale.</p>
+  </header>
+  <div class="stats" id="stats">Loading 100 checked deals…</div>
+  <div id="toolbar">
+    <input type="search" id="q" placeholder="Search products, stores, categories…" aria-label="Search deals">
+    <select id="cat" aria-label="Category"></select>
+    <select id="store" aria-label="Store"></select>
+    <select id="band" aria-label="Discount band">
+      <option value="all">Any discount</option>
+      <option value="50">50% off or more</option>
+      <option value="25">25–49% off</option>
+      <option value="under25">Under 25% off</option>
+    </select>
+    <select id="verdict" aria-label="Verdict">
+      <option value="all">Any verdict</option>
+      <option value="LOW">All-time low only</option>
+      <option value="STRONG">Strong deals</option>
+      <option value="ROUTINE">Routine sales</option>
+    </select>
+    <select id="sort" aria-label="Sort deals">
+      <option value="best">Best deals first</option>
+      <option value="pct">Biggest discount %</option>
+      <option value="save">Biggest $ saving</option>
+      <option value="price">Lowest price</option>
+    </select>
+    <span id="result-count"></span>
+  </div>
+  <main id="view"></main>
+  <footer class="method">
+    <h2>How to read this page</h2>
+    <p>Every price was read on 28 Nov 2026 from the source named on the deal — The Verge, TechRadar, Techlicious, Tom's Guide, Digital Trends, DealNews or the store's own site. The full per-deal log is in DEAL-CHECK-LOG.md in the repository.</p>
+    <div class="key">
+      <span><strong>ALL-TIME LOW</strong> — the source named it a record / lowest-ever price.</span>
+      <span><strong>STRONG DEAL</strong> — 25% or more off the usual price.</span>
+      <span><strong>ROUTINE SALE</strong> — a real cut, under 25% off.</span>
+    </div>
+    <p><strong>Links:</strong> a “Direct product link” opens the product page itself. A “Store search link” opens the named store's search for the product — used where the product page address could not be confirmed (Amazon blocked direct product-page reads while this list was built). A “Store offer page” is a subscription offer on the service's own site. Where the same product is on sale at two or more stores, the deal page compares them and flags the best price.</p>
+    <p>Prices move fast on Black Friday — the store page is the final word. All prices in USD.</p>
+  </footer>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
