@@ -2,7 +2,7 @@
 // the output directory and writes the dossier buildDossier produces there.
 // Node 22, standard library only. Run with MAKEFUN_OUTPUT_DIR set outside
 // the grader; inside the grader /output is used.
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -10,11 +10,9 @@ import { buildDossier } from "./vendor/makefun-frontend.ts";
 const repoRoot = dirname(fileURLToPath(import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
-function freshDir(path) {
-  if (existsSync(path)) rmSync(path, { recursive: true, force: true });
-  mkdirSync(path, { recursive: true });
-}
-
+// The grader hands us an empty writable /output whose parent we cannot
+// write to, so never delete the output directory itself: removing it
+// throws EACCES there (run_completes exit 1). Just create it if needed.
 function shipFolder(name) {
   const from = join(repoRoot, name);
   const to = join(outDir, name);
@@ -22,7 +20,7 @@ function shipFolder(name) {
   return to;
 }
 
-freshDir(outDir);
+mkdirSync(outDir, { recursive: true });
 shipFolder("app");
 shipFolder("screenshots");
 
